@@ -11,7 +11,7 @@
 
 var EXAM = new Date(2026, 11, 20, 9, 30, 0);     // Recruitment Test, Sunday 20 December 2026 (UPSC Special Advt. 52/2026)
 var MAINS = EXAM;
-var VER = "5d3635bb4e";
+var VER = "be91617876";
 var BRAND = "EPFO Compass";
 
 /* ── helpers ── */
@@ -620,8 +620,12 @@ V["plan"] = function () {
   var done = ids.filter(function (k) { return ST.plan[k]; }).length, tday = ymd(new Date());
   return '<section class="head"><span class="kicker reveal">' + done + ' of ' + ids.length + ' done</span>' +
       '<h1 class="page-h reveal">' + daysTo(EXAM) + ' days to the test.</h1>' +
-      '<p class="lede reveal">Three weeks, three passes. Week 1 builds EPFO\'s own subjects (labour codes, social security, accounts) and the maths you need. Week 2 covers polity, economy, history, science and computers with past papers by topic. Week 3 is full mocks under the 2-hour clock, the error log and the last-day sheet. Every day mixes old topics back in.</p>' +
+      '<p class="lede reveal">Built from the seven real EPFO papers: subjects in the order they pay marks, topics in the order they were asked. Week 1: Labour, Accounts and the maths types that come every year. Week 2: general studies, science and computers. Week 3: unseen mocks at 09:30, current events and repair. Every topic comes back as a re-test 1, 3 and 7 days after you read it.</p>' +
       '<div class="track reveal" style="max-width:320px;margin-top:22px"><i style="--p:' + (pc(done, ids.length) / 100) + '"></i></div></section>' +
+    (D.planmeta ? '<section class="band"><h2 class="sec-h reveal">The marks plan: ' + h(D.planmeta.target) + '</h2><p class="muted reveal" style="margin-top:8px">' + h(D.planmeta.why) + '</p>' +
+      tbl(["Head", "Asked a paper", "Your target", "Why this order"], D.planmeta.heads.map(function (r) { return [h(r[0]), h(r[1]), '<b>' + h(r[2]) + '</b>', h(r[3])]; })) +
+      '<div class="two" style="margin-top:18px"><div class="note reveal"><h3>A study day</h3><ul class="pts">' + D.planmeta.day.map(function (r) { return '<li><b>' + h(r[0]) + '</b> ' + h(r[1]) + '</li>'; }).join("") + '</ul></div>' +
+      '<div class="note reveal"><h3>In the hall on 20 December</h3><ul class="pts">' + D.planmeta.hall.map(function (x) { return '<li>' + h(x) + '</li>'; }).join("") + '</ul></div></div></section>' : '') +
     '<div class="plan">' + P.map(function (s, i) {
       var today = todayPlan() && todayPlan().i === i;
       return '<details class="sess reveal"' + (today || (!P.some(function (x) { return x.date === tday; }) && i === 0) ? " open" : "") + '>' +
@@ -945,7 +949,7 @@ V["exam"] = function () {
       '<p class="muted reveal" style="margin-top:10px">How the 120 questions usually split, from the 2017, 2020, 2023 and 2025 papers:</p>' +
       tbl(["Syllabus head", "Usual questions"], D.secs.map(function (s) { return [h(s.name), "about " + s.pre[0]]; })) + '</section>' +
     '<section class="band" id="ex-rules"><h2 class="sec-h reveal">Marking and strategy</h2><div class="note reveal" style="margin-top:16px"><ul class="pts">' +
-      ["A right answer is +2.5 and a wrong one is −0.83. Three wrong guesses cancel one right answer.", "With four options, a pure guess loses marks on average only slightly, but a guess after removing two options gains: answer when you can rule out two.",
+      ["A right answer is +2.5 and a wrong one is −0.83. Three wrong guesses cancel one right answer.", "With four options a blind guess is worth exactly zero on average (+2.5 a quarter of the time, −0.83 the rest). Rule out one option and it is worth +0.28; rule out two and it is worth +0.83. So answer when you can rule out two.",
        "There is no sectional cut-off and no sectional clock. Do your strong heads first (labour, social security, accounts, maths), then the rest.", "Leave the last 10 minutes to check the OMR: roll number, booklet series and the bubbles."].map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul></div></section>' +
     '<section class="band" id="ex-cut"><h2 class="sec-h reveal">Past cut-offs (out of 300 in the RT)</h2>' +
       tbl(["Category", "APFC 2023", "EO/AO 2023"], [["UR", "178.33", "138.33"], ["EWS", "176.68", "134.18"], ["OBC", "178.33", "138.33"], ["SC", "156.68", "123.33"], ["ST", "151.68", "120.00"]]) +
