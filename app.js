@@ -11,7 +11,7 @@
 
 var EXAM = new Date(2026, 11, 20, 9, 30, 0);     // Recruitment Test, Sunday 20 December 2026 (UPSC Special Advt. 52/2026)
 var MAINS = EXAM;
-var VER = "149ed25118";
+var VER = "9942690aea";
 var BRAND = "EPFO Compass";
 
 /* ── helpers ── */
